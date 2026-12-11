@@ -1,3 +1,4 @@
+
 import random
 
 randnumber = random.randint(1, 100)
@@ -6,13 +7,13 @@ tries = 0
 
 while tries < 7:
     try:
-        usernumb = int(input("Gib eine Zahl von 1-100 ein: "))
+        usernumb = int(input("Was ist deine Zahl? "))
     except ValueError:
-        print("Gib eine gültige Zahl ein!")
+        print("Bitte gib eine gültige Zahl ein!")
         continue
 
     if usernumb < 1 or usernumb > 100:
-        print("Gib eine Zahl von 1-100 ein!")
+        print("Bitte gib eine Zahl von 1-100 ein!")
         continue
 
     tries += 1
@@ -24,8 +25,15 @@ while tries < 7:
         print("Zu gross")
 
     else:
-        print(f"Du hast Richtig geraten, du hast {tries} Versuche gebraucht.")
+        print(f"Perfekt! Du hast die richtige Zahl getippt! Du hast {tries} Versuche gebraucht!")
         break
 
-if usernumb != randnumber and tries == 7:
-    print(f"Du hast über 7 versuche Gebraucht, die Zahl war {randnumber}.")
+    if usernumb != randnumber and tries == 7:
+        print(f"Du hast zu viele Versuche gebraucht! Die Zahl war {randnumber}.")
+        anotherone = (input("willst du nochmal spielen? (j/n)"))
+        if anotherone == "j":
+            tries = 0
+        else:
+            break
+
+    
